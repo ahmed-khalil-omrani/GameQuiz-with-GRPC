@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package quizgame;
+
+service QuizGame{
+  rpc GetAllQuizzes(Empty) returns (QuizList);
+  rpc GetAllPlayers(Empty) returns (PlayerList);
+  rpc GetQuestion(GetQuestionRequest) returns (Quiz);
+  rpc RegisterPlayer(RegisterPlayerRequest) returns (Empty);
+  rpc Play(PlayRequest) returns (Empty);
+  rpc GetPlayerScores(Empty) returns (PlayList);
+}
+
+message Empty {}
+
+message Quiz {
+  int64 id = 1;
+  string question = 2;
+  string answer_1 = 3;
+  string answer_2 = 4;
+  string answer_3 = 5;
+  string answer_4 = 6;
+  int64 correct_answer = 7;
+}
+
+message QuizList {
+  repeated Quiz quizzes = 1;
+}
+
+message Player {
+  string playerName = 1;
+  int64 score = 2;
+}
+
+message PlayerList {
+  repeated Player players = 1;
+}
+
+message GetQuestionRequest {
+  int64 id = 1;
+}
+
+message RegisterPlayerRequest {
+  string playerName = 1;
+}
+
+message PlayRequest {
+  string playerName = 1;
+  int64 quizId = 2;
+  int64 selectedAnswer = 3;
+}
+
+message PlayList {
+  repeated PlayRequest plays = 1;
+}
